@@ -1,0 +1,62 @@
+{
+  "name": "checkmarx-copilot",
+  "displayName": "Checkmarx Security – Copilot Skill",
+  "description": "Trigger Checkmarx SAST scans from GitHub Copilot Chat using @checkmarx or /scan",
+  "version": "1.0.0",
+  "publisher": "your-org",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["AI", "Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+
+  "contributes": {
+
+    "chatParticipants": [
+      {
+        "id": "checkmarx.security",
+        "fullName": "Checkmarx Security",
+        "name": "checkmarx",
+        "description": "Run Checkmarx SAST scans and get AI-powered fix suggestions",
+        "isSticky": false,
+        "commands": [
+          {
+            "name": "scan",
+            "description": "Scan the current workspace or file for security vulnerabilities"
+          },
+          {
+            "name": "results",
+            "description": "Show the latest Checkmarx scan results"
+          },
+          {
+            "name": "fix",
+            "description": "Get AI fix suggestions for the latest findings"
+          }
+        ]
+      }
+    ],
+
+    "commands": [
+      {
+        "command": "checkmarx-copilot.scan",
+        "title": "Checkmarx: Run SAST Scan"
+      }
+    ]
+  },
+
+  "extensionDependencies": [],
+
+  "scripts": {
+    "build":   "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch":   "npm run build -- --watch",
+    "package": "vsce package",
+    "lint":    "eslint src"
+  },
+
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "esbuild": "^0.21.0",
+    "@vscode/vsce": "^2.26.0"
+  }
+}

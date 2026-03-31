@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# VS Code extension package
+*.vsix
+
+# Scan reports generated at runtime
+checkmarx_scan_results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json

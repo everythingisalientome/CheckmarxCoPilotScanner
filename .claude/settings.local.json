@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force 'D:\\\\VisualStudioCodeWrkSpce\\\\LLMs\\\\CheckmarxCoPilotScanner\\\\cx-copilot-extension' -ErrorAction SilentlyContinue; Write-Output 'done'\" 2>&1)"
+    ]
+  }
+}
